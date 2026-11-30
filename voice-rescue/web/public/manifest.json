@@ -1,0 +1,9 @@
+{
+  "name": "Voice Rescue",
+  "short_name": "Voice Rescue",
+  "description": "Voice-first emergency assistant for road accidents (prototype, demo mode).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}

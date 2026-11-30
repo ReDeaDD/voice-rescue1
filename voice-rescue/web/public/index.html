@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Voice Rescue: voice-first emergency assistant for road accidents in India. Prototype in demo mode, nothing is sent." />
+  <title>Voice Rescue · Prototype</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230c0c0c'/%3E%3Cpath d='M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- OWNER: Member 2 (screens). Element IDs are used by ui.js and simulator.js: rename only with the team. -->
+  <a class="skip-link" href="#prototype">Skip to the prototype</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Voice Rescue home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" /></svg>
+      <span>Voice Rescue</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#prototype">Prototype</a>
+      <a href="#try">Try it</a>
+      <a href="#how">How it works</a>
+      <a href="#log">Demo log</a>
+    </nav>
+    <div class="header-actions">
+      <span class="demo-pill" role="status">Demo: nothing is sent</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO: phone simulator + title ============ -->
+    <div class="split">
+    <section class="split-device" id="prototype" aria-label="Prototype">
+        <div class="device" id="device">
+          <span class="device-label device-label-left" aria-hidden="true">Action<br /><em>iPhone</em></span>
+          <span class="device-label device-label-right" aria-hidden="true">Power · hold 2s<br /><em>Android</em></span>
+
+          <div class="hw-strip">
+            <button class="hw hw-action" id="action-btn" type="button" aria-label="Action button (iPhone): press to start">
+              <span class="hw-text">Action</span>
+            </button>
+            <button class="hw hw-power" id="power-btn" type="button" aria-label="Power button (Android): hold for 2 seconds to start">
+              <span class="hw-fill" aria-hidden="true"></span>
+              <span class="hw-text">Hold power 2s</span>
+            </button>
+          </div>
+
+          <div class="screen" id="screen" data-view="setup">
+            <div class="statusbar" aria-hidden="true">
+              <span id="sb-time">10:42</span>
+              <span class="sb-demo">Demo</span>
+              <span class="sb-icons"><i></i><i></i><i></i><i></i> 5G</span>
+            </div>
+
+            <!-- 1. SETUP (only screen with typing, filled once) -->
+            <div class="view view-setup" id="view-setup" hidden>
+              <p class="eyebrow">Setup · once</p>
+              <h2 class="view-title">Before anything happens</h2>
+              <form id="setup-form" novalidate>
+                <label class="field">
+                  <span class="field-label">Your name</span>
+                  <input name="name" autocomplete="name" required />
+                </label>
+                <label class="field">
+                  <span class="field-label">Your phone</span>
+                  <input name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+                </label>
+                <fieldset class="contacts">
+                  <legend class="field-label">Emergency contacts · up to 3</legend>
+                  <div class="contact-row">
+                    <input name="c1name" placeholder="Name" aria-label="Contact 1 name" />
+                    <input name="c1phone" type="tel" inputmode="tel" placeholder="Phone" aria-label="Contact 1 phone" />
+                  </div>
+                  <div class="contact-row">
+                    <input name="c2name" placeholder="Name" aria-label="Contact 2 name" />
+                    <input name="c2phone" type="tel" inputmode="tel" placeholder="Phone" aria-label="Contact 2 phone" />
+                  </div>
+                  <div class="contact-row">
+                    <input name="c3name" placeholder="Name" aria-label="Contact 3 name" />
+                    <input name="c3phone" type="tel" inputmode="tel" placeholder="Phone" aria-label="Contact 3 phone" />
+                  </div>
+                </fieldset>
+                <fieldset class="lang-pick">
+                  <legend class="field-label">Language</legend>
+                  <div class="seg">
+                    <label><input type="radio" name="lang" value="en" checked /><span>English</span></label>
+                    <label><input type="radio" name="lang" value="hi" /><span lang="hi">हिंदी</span></label>
+                    <label><input type="radio" name="lang" value="te" /><span lang="te">తెలుగు</span></label>
+                    <label><input type="radio" name="lang" value="auto" /><span>Auto</span></label>
+                  </div>
+                </fieldset>
+                <p class="form-error" id="setup-error" role="alert"></p>
+                <button class="pill pill-dark pill-block" type="submit">Save and lock phone</button>
+              </form>
+            </div>
+
+            <!-- 2. LOCK SCREEN -->
+            <div class="view view-idle" id="view-idle" hidden>
+              <div class="lock-clock">
+                <span class="lock-time" id="lock-time">10:42</span>
+                <span class="lock-date" id="lock-date">Monday, 30 November</span>
+              </div>
+              <div class="lock-hint">
+                <p class="eyebrow">To start help</p>
+                <p class="lock-say">Say “Accident alert”</p>
+                <p class="lock-alt">or hold power for 2 s, or press Action</p>
+              </div>
+              <label class="mic-switch">
+                <input type="checkbox" id="mic-switch" role="switch" />
+                <span class="mic-track" aria-hidden="true"><span class="mic-thumb"></span></span>
+                <span class="mic-text">
+                  <span class="mic-title">Always-listening mic</span>
+                  <span class="mic-state" id="mic-state">Off</span>
+                </span>
+              </label>
+              <button class="link-btn" id="edit-setup" type="button">Edit setup</button>
+            </div>
+
+            <!-- 3. EMERGENCY -->
+            <div class="view view-emergency" id="view-emergency" hidden>
+              <div class="em-scroll" id="em-scroll">
+                <div class="em-head">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Emergency active</span>
+                  <span class="em-elapsed" id="em-elapsed">00:00</span>
+                </div>
+
+                <div class="banner" id="banner" role="alert" hidden></div>
+
+
+                <button class="pill pill-outline-light pill-huge pill-block" id="cancel-btn" type="button">
+                  False alarm <span class="count" id="cancel-count">10</span>
+                </button>
+
+                <p class="caption" id="caption" aria-live="assertive"></p>
+                <p class="listening" id="listening" hidden><span class="pulse" aria-hidden="true"></span>Listening</p>
+
+                <div class="panel-noisy" id="panel-noisy" hidden>
+                  <button class="tile" type="button" data-say="bleeding">Bleeding</button>
+                  <button class="tile" type="button" data-say="cannot move">Cannot move</button>
+                  <button class="tile" type="button" data-say="trouble breathing">Trouble breathing</button>
+                  <button class="tile" type="button" data-say="i am okay">I am okay</button>
+                </div>
+
+                <div class="panel-silent" id="panel-silent" hidden>
+                  <button class="pill pill-light pill-huge pill-block" id="hear-btn" type="button">Tap if you can hear me</button>
+                </div>
+
+                <ul class="em-rows" aria-label="What is happening">
+                  <li class="em-row" id="row-call" data-state="pending">
+                    <span class="em-box" aria-hidden="true"></span>
+                    <span class="em-label">Calling 112</span>
+                    <span class="em-status">Wait</span>
+                    <span class="em-note"></span>
+                  </li>
+                  <li class="em-row" id="row-family" data-state="pending">
+                    <span class="em-box" aria-hidden="true"></span>
+                    <span class="em-label">Alerting family</span>
+                    <span class="em-status">Wait</span>
+                    <span class="em-note"></span>
+                  </li>
+                  <li class="em-row" id="row-location" data-state="pending">
+                    <span class="em-box" aria-hidden="true"></span>
+                    <span class="em-label">Location captured</span>
+                    <span class="em-status">Wait</span>
+                    <span class="em-note"></span>
+                  </li>
+                  <li class="em-row" id="row-hospital" data-state="pending">
+                    <span class="em-box" aria-hidden="true"></span>
+                    <span class="em-label">Alerting hospital</span>
+                    <span class="em-status">Wait</span>
+                    <span class="em-note"></span>
+                  </li>
+                </ul>
+
+                <div class="em-hospitals" id="em-hospitals" hidden>
+                  <p class="eyebrow">Nearest help</p>
+                  <ol class="hospital-list" id="hospital-list"></ol>
+                </div>
+              </div>
+
+              <div class="em-actions">
+                <a class="pill pill-red pill-huge pill-block" id="call-112" href="tel:112">Tap to call 112</a>
+                <button class="pill pill-light pill-huge pill-block" id="safe-btn" type="button">I am safe</button>
+              </div>
+            </div>
+
+            <!-- 4. DONE (cancelled or safe) -->
+            <div class="view view-done" id="view-done" hidden>
+              <p class="eyebrow" id="done-eyebrow">Emergency closed</p>
+              <h2 class="done-title" id="done-title">You are safe</h2>
+              <p class="done-body" id="done-body"></p>
+              <button class="pill pill-dark pill-block" id="done-back" type="button">Back to lock screen</button>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <div class="split-content">
+      <section class="hero-copy" aria-label="About">
+        <p class="eyebrow">Prototype · Chrome on Android</p>
+        <h1 class="display">Voice<br />Rescue</h1>
+        <p class="lede">One spoken phrase starts the 112 call, alerts family and shares live location. Then a calm voice guides first aid in Telugu, Hindi or English until help arrives.</p>
+        <dl class="spec-rail">
+          <div class="spec"><dt>Languages, even mixed in one sentence</dt><dd>3</dd></div>
+          <div class="spec"><dt>Seconds to cancel a false alarm</dt><dd>10S</dd></div>
+          <div class="spec"><dt>Typing needed in an emergency</dt><dd>0</dd></div>
+          <div class="spec"><dt>Always one tap away</dt><dd>112</dd></div>
+        </dl>
+      </section>
+
+    <!-- ============ TRY IT + DEMO LOG ============ -->
+    <section class="workbench" id="try" aria-label="Try it">
+      <div class="try">
+        <h2 class="section-heading">Try it</h2>
+        <p class="section-lede">No microphone needed. Type anything the person might say, in any language, or pick a row. It acts exactly as if it was spoken to the phone.</p>
+
+        <form class="say-form" id="say-form" autocomplete="off">
+          <label class="say-label" for="say-input">Say anything</label>
+          <div class="say-row">
+            <input id="say-input" type="text" placeholder="e.g. my hand is hurting badly" />
+            <button class="pill pill-dark" type="submit">Say</button>
+          </div>
+        </form>
+
+        <div class="phrase-group">
+          <p class="eyebrow">Start</p>
+          <ol class="phrases">
+            <li><button class="phrase" type="button" data-phrase="Bhai accident ho gaya, ambulance bulao"><span class="ph-text">Bhai accident ho gaya, ambulance bulao</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="ప్రమాదం జరిగింది, సహాయం చేయండి"><span class="ph-text" lang="te">ప్రమాదం జరిగింది, సహాయం చేయండి</span><span class="ph-lang">TE</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="Accident alert"><span class="ph-text">Accident alert</span><span class="ph-lang">EN</span></button></li>
+          </ol>
+        </div>
+
+        <div class="phrase-group">
+          <p class="eyebrow">Cancel · first 10 s</p>
+          <ol class="phrases">
+            <li><button class="phrase" type="button" data-phrase="ruko ruko, cancel"><span class="ph-text">ruko ruko, cancel</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="రద్దు చేయండి"><span class="ph-text" lang="te">రద్దు చేయండి</span><span class="ph-lang">TE</span></button></li>
+          </ol>
+        </div>
+
+        <div class="phrase-group">
+          <p class="eyebrow">In their own words</p>
+          <ol class="phrases">
+            <li><button class="phrase" type="button" data-phrase="I have pain in my hands"><span class="ph-text">I have pain in my hands</span><span class="ph-lang">EN</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="Mera pair toot gaya hai"><span class="ph-text">Mera pair toot gaya hai</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="Sir pe chot lagi hai, khoon aa raha hai"><span class="ph-text">Sir pe chot lagi hai, khoon aa raha hai</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="నా కాలికి దెబ్బ తగిలింది"><span class="ph-text" lang="te">నా కాలికి దెబ్బ తగిలింది</span><span class="ph-lang">TE</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="I can't breathe properly"><span class="ph-text">I can't breathe properly</span><span class="ph-lang">EN</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="Bhai chakkar aa raha hai"><span class="ph-text">Bhai chakkar aa raha hai</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="My friend is not responding"><span class="ph-text">My friend is not responding</span><span class="ph-lang">EN</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="I am stuck in the car, very scared"><span class="ph-text">I am stuck in the car, very scared</span><span class="ph-lang">EN</span></button></li>
+          </ol>
+        </div>
+
+        <div class="phrase-group">
+          <p class="eyebrow">Answers</p>
+          <ol class="phrases">
+            <li><button class="phrase" type="button" data-phrase="haan"><span class="ph-text">haan</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="yes"><span class="ph-text">yes</span><span class="ph-lang">EN</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="avunu"><span class="ph-text">avunu</span><span class="ph-lang">TE</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="nahi"><span class="ph-text">nahi</span><span class="ph-lang">HI</span></button></li>
+            <li><button class="phrase" type="button" data-phrase="I am safe now"><span class="ph-text">I am safe now</span><span class="ph-lang">EN</span></button></li>
+          </ol>
+        </div>
+
+        <div class="phrase-group">
+          <p class="eyebrow">Conditions</p>
+          <ol class="phrases">
+            <li><button class="phrase" type="button" data-sim="noise"><span class="ph-text">Traffic noise: unclear audio</span><span class="ph-lang">SIM</span></button></li>
+            <li><button class="phrase" type="button" data-sim="silence"><span class="ph-text">Stay silent for 10 s</span><span class="ph-lang">SIM</span></button></li>
+          </ol>
+          <label class="toggle-row">
+            <span class="ph-text">Use demo location<br /><small>NH44, Shamshabad, Hyderabad</small></span>
+            <input type="checkbox" id="demo-location" role="switch" />
+            <span class="mini-switch" aria-hidden="true"></span>
+          </label>
+          <label class="toggle-row">
+            <span class="ph-text">Simulate offline<br /><small>Family alerts wait in a queue</small></span>
+            <input type="checkbox" id="sim-offline" role="switch" />
+            <span class="mini-switch" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="log" id="log">
+        <div class="log-head">
+          <h2 class="section-heading">Demo log</h2>
+          <button class="link-btn" id="log-clear" type="button">Clear</button>
+        </div>
+        <p class="section-lede">Everything the app would send. Nothing leaves this page.</p>
+        <ol class="log-list" id="log-list" aria-live="polite"></ol>
+      </div>
+    </section>
+    </div>
+    </div>
+
+    <!-- ============ HOW IT WORKS (dark chapter) ============ -->
+    <section class="chapter-dark" id="how" aria-label="How it works">
+      <div class="chapter-inner">
+        <div class="chapter-intro">
+          <h2 class="media-heading">One phrase.<br />Everything starts.</h2>
+          <p class="chapter-lede">No questions first and no screens to find. The phone acts the moment it hears the trigger, then stays with the person until help arrives.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-no">01</span><span class="step-title">Trigger</span><span class="step-body">Say “accident ho gaya”, hold power for 2 s, or press Action.</span></li>
+          <li><span class="step-no">02</span><span class="step-title">All at once</span><span class="step-body">112 call with a dispatch packet, SMS and a 10 s voice note to family, live location, nearest hospital.</span></li>
+          <li><span class="step-no">03</span><span class="step-title">False alarm</span><span class="step-body">10 s to cancel by tap, or by saying cancel, ruko or రద్దు.</span></li>
+          <li><span class="step-no">04</span><span class="step-title">Calm guidance</span><span class="step-body">Listens for bleeding, neck pain, breathing and dizziness, repeats serious facts back, then gives one short instruction.</span></li>
+          <li><span class="step-no">05</span><span class="step-title">Nearest help</span><span class="step-body">The 3 nearest hospitals from OpenStreetMap. The closest is read aloud.</span></li>
+          <li><span class="step-no">06</span><span class="step-title">I am safe</span><span class="step-body">Family is told and the assistant stops.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark">Voice Rescue</p>
+    <div class="footer-grid">
+      <p class="footer-note">A helper, not a replacement for 112. Basic first aid only. Real integration with emergency services is needed before anyone relies on it.</p>
+      <ol class="footer-nav">
+        <li><a href="#prototype"><span>01</span>Prototype</a></li>
+        <li><a href="#try"><span>02</span>Try it</a></li>
+        <li><a href="#how"><span>03</span>How it works</a></li>
+        <li><a href="#log"><span>04</span>Demo log</a></li>
+      </ol>
+    </div>
+    <div class="footer-base">
+      <span>Prototype · Demo mode · Nothing is sent</span>
+      <span>HTML · CSS · JavaScript</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
